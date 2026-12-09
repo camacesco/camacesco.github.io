@@ -1,0 +1,71 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{ site.max_width | default:  "930px" }}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+// Site override: bold the family name instead of the first name
+.post-header .post-title,
+.navbar-brand.title {
+  font-weight: 700 !important;
+}
+.post-header .post-title .font-weight-bold,
+.navbar-brand.title .font-weight-bold {
+  font-weight: 300 !important;
+}
+
+// Site override: keep emphasis/bold inside links in the link colour
+a em,
+a strong {
+  color: inherit;
+}
+
+// Site override: link colour (darker gold on light, pale yellow on dark)
+:root {
+  --global-theme-color: #946c00;
+  --global-hover-color: #946c00;
+  --global-hover-text-color: #ffffff;
+}
+html[data-theme="dark"] {
+  --global-theme-color: #fbe09b;
+  --global-hover-color: #fbe09b;
+  --global-hover-text-color: #1c1c1d;
+}
+
+// Site override: the profile picture is already a round PNG, so drop the
+// square box (shadow, rounded-corner frame, background) around it
+.profile img.profile-img,
+.profile img.z-depth-1 {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
